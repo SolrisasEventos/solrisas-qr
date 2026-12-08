@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solrisas Jardín - Escáner QR</title>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff5fa;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 { color: #c21878; }
+
+    button {
+      background: #c21878;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 15px 22px;
+      font-size: 17px;
+      margin: 15px;
+    }
+
+    #qr-reader {
+      max-width: 450px;
+      margin: 20px auto;
+    }
+
+    #resultado {
+      font-size: 18px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Solrisas Jardín</h1>
+  <h2>Registro de invitados</h2>
+
+  <p>Escanee el código QR de la familia.</p>
+
+  <button id="btnIniciar" onclick="iniciarCamara()">
+    ABRIR CÁMARA
+  </button>
+
+  <div id="qr-reader"></div>
+
+  <p id="estado">Esperando para iniciar...</p>
+  <p id="resultado"></p>
+
+  <script>
+    let lectorQR = null;
+    let procesado = false;
+
+    function iniciarCamara() {
+      const estado = document.getElementById("estado");
+      const boton = document.getElementById("btnIniciar");
+
+      if (typeof Html5Qrcode === "undefined") {
+        estado.textContent =
+          "No se pudo cargar la biblioteca del lector QR.";
+        return;
+      }
+
+      boton.disabled = true;
+      estado.textContent = "Solicitando permiso para la cámara...";
+
+      lectorQR = new Html5Qrcode("qr-reader");
+
+      lectorQR.start(
+        { facingMode: "environment" },
+        {
+          fps: 10,
+          qrbox: { width: 250, height: 250 }
+        },
+        function(codigo) {
+          if (procesado) return;
+          procesado = true;
+
+          lectorQR.stop().then(function() {
+            lectorQR.clear();
+
+            estado.textContent = "¡Código QR leído correctamente!";
+            document.getElementById("resultado").textContent =
+              "Código: " + codigo;
+          });
+        },
+        function() {}
+      ).catch(function(error) {
+        boton.disabled = false;
+        estado.textContent =
+          "No se pudo iniciar la cámara: " + error;
+      });
+    }
+  </script>
+
+</body>
+</html>
