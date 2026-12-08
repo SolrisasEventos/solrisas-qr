@@ -90,9 +90,8 @@
           lectorQR.stop().then(function() {
             lectorQR.clear();
 
-            estado.textContent = "¡Código QR leído correctamente!";
-            document.getElementById("resultado").textContent =
-              "Código: " + codigo;
+            estado.textContent = "Abriendo el registro de Solrisas...";
+window.location.href = "https://script.google.com/macros/s/AKfycbwr2bEDbNH02n8UYHF_H8-Z3AxYNskrTuuNobkMLBreNl-1T-XlL-GFB0jDJKpgJC9AOg/exec?qr=" + encodeURIComponent(codigo);
           });
         },
         function() {}
