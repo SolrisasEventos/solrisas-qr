@@ -5,9 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Solrisas Jardín - Escáner QR</title>
-
   <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -16,9 +14,7 @@
       text-align: center;
       padding: 20px;
     }
-
     h1 { color: #c21878; }
-
     button {
       background: #c21878;
       color: white;
@@ -28,12 +24,10 @@
       font-size: 17px;
       margin: 15px;
     }
-
     #qr-reader {
       max-width: 450px;
       margin: 20px auto;
     }
-
     #resultado {
       font-size: 18px;
       font-weight: bold;
@@ -41,20 +35,12 @@
     }
   </style>
 </head>
-
 <body>
-
   <h1>Solrisas Jardín</h1>
   <h2>Registro de invitados</h2>
-
   <p>Escanee el código QR de la familia.</p>
-
-  <button id="btnIniciar" onclick="iniciarCamara()">
-    ABRIR CÁMARA
-  </button>
-
+  <button id="btnIniciar" onclick="iniciarCamara()">ABRIR CÁMARA</button>
   <div id="qr-reader"></div>
-
   <p id="estado">Esperando para iniciar...</p>
   <p id="resultado"></p>
 
@@ -67,22 +53,17 @@
       const boton = document.getElementById("btnIniciar");
 
       if (typeof Html5Qrcode === "undefined") {
-        estado.textContent =
-          "No se pudo cargar la biblioteca del lector QR.";
+        estado.textContent = "No se pudo cargar la biblioteca del lector QR.";
         return;
       }
 
       boton.disabled = true;
       estado.textContent = "Solicitando permiso para la cámara...";
-
       lectorQR = new Html5Qrcode("qr-reader");
 
       lectorQR.start(
         { facingMode: "environment" },
-        {
-          fps: 10,
-          qrbox: { width: 250, height: 250 }
-        },
+        { fps: 10, qrbox: { width: 250, height: 250 } },
         function(codigo) {
           if (procesado) return;
           procesado = true;
@@ -90,22 +71,29 @@
           lectorQR.stop().then(function() {
             lectorQR.clear();
 
-            estado.textContent = "Abriendo el registro de Solrisas...";
-const parametros = new URLSearchParams(window.location.search);
-const evento = parametros.get("evento") || "";
+            estado.textContent = "CÓDIGO QR LEÍDO:";
+            document.getElementById("resultado").textContent = codigo;
 
-const destino = "https://script.google.com/macros/s/AKfycbwr2bEDbNH02n8UYHF_H8-Z3AxYNskrTuuNobkMLBreNl-1T-XlL-GFB0jDJKpgJC9AOg/exec?qr=" + encodeURIComponent(codigo) + "&evento=" + encodeURIComponent(evento);
+            const parametros = new URLSearchParams(window.location.search);
+            const evento = parametros.get("evento") || "";
 
-window.location.href = destino;          });
+            const destino =
+              "https://script.google.com/macros/s/AKfycbwr2bEDbNH02n8UYHF_H8-Z3AxYNskrTuuNobkMLBreNl-1T-XlL-GFB0jDJKpgJC9AOg/exec?qr="
+              + encodeURIComponent(codigo)
+              + "&evento="
+              + encodeURIComponent(evento);
+
+            setTimeout(function() {
+              window.location.href = destino;
+            }, 5000);
+          });
         },
         function() {}
       ).catch(function(error) {
         boton.disabled = false;
-        estado.textContent =
-          "No se pudo iniciar la cámara: " + error;
+        estado.textContent = "No se pudo iniciar la cámara: " + error;
       });
     }
   </script>
-
 </body>
 </html>
