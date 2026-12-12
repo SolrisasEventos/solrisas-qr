@@ -91,8 +91,12 @@
             lectorQR.clear();
 
             estado.textContent = "Abriendo el registro de Solrisas...";
-window.location.href = "https://script.google.com/macros/s/AKfycbwr2bEDbNH02n8UYHF_H8-Z3AxYNskrTuuNobkMLBreNl-1T-XlL-GFB0jDJKpgJC9AOg/exec?qr=" + encodeURIComponent(codigo);
-          });
+const parametros = new URLSearchParams(window.location.search);
+const evento = parametros.get("evento") || "";
+
+const destino = "https://script.google.com/macros/s/AKfycbwr2bEDbNH02n8UYHF_H8-Z3AxYNskrTuuNobkMLBreNl-1T-XlL-GFB0jDJKpgJC9AOg/exec?qr=" + encodeURIComponent(codigo) + "&evento=" + encodeURIComponent(evento);
+
+window.location.href = destino;          });
         },
         function() {}
       ).catch(function(error) {
